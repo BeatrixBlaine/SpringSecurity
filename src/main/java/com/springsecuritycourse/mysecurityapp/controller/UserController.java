@@ -22,7 +22,7 @@ public class UserController {
         try {
             Customer savedCustomer = customerService.save(customer);
 
-            if(savedCustomer.getId() > 0) {
+            if(savedCustomer.getCustomerId() > 0) {
                 return ResponseEntity.status(HttpStatus.CREATED).body("User successfully registered");
             } else {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("User registration failed");

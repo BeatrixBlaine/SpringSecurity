@@ -1,6 +1,7 @@
 package com.springsecuritycourse.mysecurityapp.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.time.LocalDate;
 
@@ -10,37 +11,58 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    @Column(name = "customer_id")
+    private Long customerId;
 
+    @Column(name = "name")
     private String name;
 
+    @Email
+    @Column(name = "email")
     private String email;
 
-    private String mobile_number;
+    @Column(name = "mobile_number")
+    private String mobileNumber;
 
+    @Column(name = "pwd")
     private String pwd;
 
+    @Column(name = "role")
     private String role;
 
-    private LocalDate create_dt;
+    @Column(name = "create_dt")
+    private LocalDate createDt;
 
     public Customer() {}
 
-    public Customer(String name, String email, String mobile_number, String pwd, String role, LocalDate create_dt) {
+    public Customer(String name, String email, String mobileNumber, String pwd, String role, LocalDate createDt) {
         this.name = name;
         this.email = email;
-        this.mobile_number = mobile_number;
+        this.mobileNumber = mobileNumber;
         this.pwd = pwd;
         this.role = role;
-        this.create_dt = create_dt;
+        this.createDt = createDt;
     }
 
-    public long getId() {
-        return id;
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "customerId=" + customerId +
+                ", name='" + name + '\'' +
+                ", email='" + email + '\'' +
+                ", mobileNumber='" + mobileNumber + '\'' +
+                ", pwd='" + pwd + '\'' +
+                ", role='" + role + '\'' +
+                ", createDt=" + createDt +
+                '}';
     }
 
-    public void setId(long id) {
-        this.id = id;
+    public Long getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(Long customerId) {
+        this.customerId = customerId;
     }
 
     public String getName() {
@@ -59,12 +81,12 @@ public class Customer {
         this.email = email;
     }
 
-    public String getMobile_number() {
-        return mobile_number;
+    public String getMobileNumber() {
+        return mobileNumber;
     }
 
-    public void setMobile_number(String mobile_number) {
-        this.mobile_number = mobile_number;
+    public void setMobileNumber(String mobileNumber) {
+        this.mobileNumber = mobileNumber;
     }
 
     public String getPwd() {
@@ -83,11 +105,11 @@ public class Customer {
         this.role = role;
     }
 
-    public LocalDate getCreate_dt() {
-        return create_dt;
+    public LocalDate getCreateDt() {
+        return createDt;
     }
 
-    public void setCreate_dt(LocalDate create_dt) {
-        this.create_dt = create_dt;
+    public void setCreateDt(LocalDate createDt) {
+        this.createDt = createDt;
     }
 }
