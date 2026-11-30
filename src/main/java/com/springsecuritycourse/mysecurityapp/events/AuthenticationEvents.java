@@ -1,4 +1,4 @@
-package com.springsecuritycourse.mysecurityapp.config;
+package com.springsecuritycourse.mysecurityapp.events;
 
 
 import org.slf4j.Logger;

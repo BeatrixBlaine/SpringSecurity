@@ -6,6 +6,9 @@ import com.springsecuritycourse.mysecurityapp.service.CustomerService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.Optional;
+
 @Service
 public class CustomerServiceImpl implements CustomerService {
 
@@ -18,10 +21,16 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
+    public Optional<Customer> findByEmail(String email) {
+        return customerRepository.findByEmail(email);
+    }
+
+    @Override
     public Customer save(Customer customer) {
 
         String hashedPassword = passwordEncoder.encode(customer.getPwd());
         customer.setPwd(hashedPassword);
+        customer.setCreateDt(LocalDate.now());
 
         return customerRepository.save(customer);
     }

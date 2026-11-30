@@ -1,10 +1,14 @@
 package com.springsecuritycourse.mysecurityapp.controller;
 
 import com.springsecuritycourse.mysecurityapp.entity.Customer;
+import com.springsecuritycourse.mysecurityapp.exception.UserNotFoundException;
 import com.springsecuritycourse.mysecurityapp.service.CustomerService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api")
@@ -31,6 +35,14 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
         }
 
+    }
+
+    @GetMapping("/user")
+    public Customer getUserDetailsAfterLogin(Authentication authentication) {
+
+        Optional<Customer> customer = customerService.findByEmail(authentication.getName());
+
+        return customer.orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 
 }

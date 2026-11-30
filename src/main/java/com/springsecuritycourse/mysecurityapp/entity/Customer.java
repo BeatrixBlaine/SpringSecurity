@@ -1,5 +1,6 @@
 package com.springsecuritycourse.mysecurityapp.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
@@ -24,6 +25,7 @@ public class Customer {
     @Column(name = "mobile_number")
     private String mobileNumber;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "pwd")
     private String pwd;
 

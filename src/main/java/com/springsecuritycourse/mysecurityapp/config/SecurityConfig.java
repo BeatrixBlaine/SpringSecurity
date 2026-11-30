@@ -25,8 +25,17 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(configurer ->
                 configurer
-                        .requestMatchers("/api/register","/invalidSession","/login/**","/").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers(
+                                "/api/register",
+                                "/invalidSession",
+                                "/login/**",
+                                "/").permitAll()
+                        .requestMatchers(
+                                "/api/myAccount",
+                                "/api/myBalance",
+                                "/api/myLoans",
+                                "/api/myCards",
+                                "/api/user").authenticated()
                 );
 
         http.formLogin(Customizer.withDefaults());

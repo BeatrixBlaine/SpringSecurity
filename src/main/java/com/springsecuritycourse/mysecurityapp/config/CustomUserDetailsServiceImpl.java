@@ -1,4 +1,4 @@
-package com.springsecuritycourse.mysecurityapp.service;
+package com.springsecuritycourse.mysecurityapp.config;
 
 import com.springsecuritycourse.mysecurityapp.entity.Customer;
 import com.springsecuritycourse.mysecurityapp.repository.CustomerRepository;
@@ -13,11 +13,11 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class CustomUserDetailsService implements UserDetailsService {
+public class CustomUserDetailsServiceImpl implements UserDetailsService {
 
     private final CustomerRepository customerRepository;
 
-    public CustomUserDetailsService(CustomerRepository customerRepository) {
+    public CustomUserDetailsServiceImpl(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
 
