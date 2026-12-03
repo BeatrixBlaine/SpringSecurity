@@ -29,7 +29,8 @@ public class SecurityConfig {
                                 "/api/register",
                                 "/invalidSession",
                                 "/login/**",
-                                "/").permitAll()
+                                "/",
+                                "/api/notices").permitAll()
                         .requestMatchers(
                                 "/api/myAccount",
                                 "/api/myBalance",
