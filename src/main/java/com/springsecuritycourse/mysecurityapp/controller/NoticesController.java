@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 @RestController
-@CrossOrigin(origins = "${frontend.url}")
+// @CrossOrigin(origins = "${frontend.url}")
 @RequestMapping("/api")
 public class NoticesController {
 
