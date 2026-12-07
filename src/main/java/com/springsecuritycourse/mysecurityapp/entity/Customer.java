@@ -1,10 +1,12 @@
 package com.springsecuritycourse.mysecurityapp.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 
 import java.time.LocalDate;
+import java.util.Set;
 
 @Entity
 @Table(name = "customer")
@@ -35,15 +37,20 @@ public class Customer {
     @Column(name = "create_dt")
     private LocalDate createDt;
 
+    @OneToMany(mappedBy = "customer", fetch = FetchType.EAGER)
+    @JsonIgnore
+    private Set<Authority> authorities;
+
     public Customer() {}
 
-    public Customer(String name, String email, String mobileNumber, String pwd, String role, LocalDate createDt) {
+    public Customer(String name, String email, String mobileNumber, String pwd, String role, LocalDate createDt, Set<Authority> authorities) {
         this.name = name;
         this.email = email;
         this.mobileNumber = mobileNumber;
         this.pwd = pwd;
         this.role = role;
         this.createDt = createDt;
+        this.authorities = authorities;
     }
 
     @Override
@@ -56,6 +63,7 @@ public class Customer {
                 ", pwd='" + pwd + '\'' +
                 ", role='" + role + '\'' +
                 ", createDt=" + createDt +
+                ", authorities=" + authorities +
                 '}';
     }
 
@@ -113,5 +121,13 @@ public class Customer {
 
     public void setCreateDt(LocalDate createDt) {
         this.createDt = createDt;
+    }
+
+    public Set<Authority> getAuthorities() {
+        return authorities;
+    }
+
+    public void setAuthorities(Set<Authority> authorities) {
+        this.authorities = authorities;
     }
 }

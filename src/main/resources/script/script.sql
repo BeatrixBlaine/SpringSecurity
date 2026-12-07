@@ -205,6 +205,15 @@ CREATE TABLE contact_messages (
                                   PRIMARY KEY (contact_id)
 );
 
+CREATE TABLE authorities (
+                             id BIGINT NOT NULL AUTO_INCREMENT,
+                             customer_id BIGINT NOT NULL,
+                             name varchar(50) NOT NULL,
+                             PRIMARY KEY (id),
+                             KEY customer_id (customer_id),
+                             CONSTRAINT authorities_ibfk_1 FOREIGN KEY (customer_id) REFERENCES customer (customer_id)
+);
+
 
 
 

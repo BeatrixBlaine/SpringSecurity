@@ -75,18 +75,12 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(configurer ->
                 configurer
-                        .requestMatchers(
-                                "/api/register",
-                                "/invalidSession",
-                                "/login/**",
-                                "/api/notices",
-                                "/api/contact").permitAll()
-                        .requestMatchers(
-                                "/api/myAccount",
-                                "/api/myBalance",
-                                "/api/myLoans",
-                                "/api/myCards",
-                                "/api/user").authenticated()
+                        .requestMatchers("/api/register", "/invalidSession", "/login/**", "/api/notices", "/api/contact").permitAll()
+                        .requestMatchers("/api/myAccount").hasAuthority("VIEWACCOUNT")
+                        .requestMatchers("/api/myBalance").hasAuthority("VIEWBALANCE")
+                        .requestMatchers("/api/myLoans").hasAuthority("VIEWLOANS")
+                        .requestMatchers("/api/myCards").hasAuthority("VIEWCARDS")
+                        .requestMatchers("/api/user").authenticated()
                 );
 
         http.formLogin(Customizer.withDefaults());

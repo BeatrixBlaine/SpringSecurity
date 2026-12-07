@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CustomUserDetailsServiceImpl implements UserDetailsService {
@@ -27,7 +28,9 @@ public class CustomUserDetailsServiceImpl implements UserDetailsService {
         Customer tempCustomer = customerRepository.findByEmail(username).orElseThrow(
                 () -> new UsernameNotFoundException("User not found"));
 
-        List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority(tempCustomer.getRole()));
+        List<GrantedAuthority> authorities = tempCustomer.getAuthorities().stream()
+                .map(authority -> new SimpleGrantedAuthority(authority.getName()))
+                .collect(Collectors.toList());
 
         return new User(tempCustomer.getEmail(), tempCustomer.getPwd(), authorities);
     }
