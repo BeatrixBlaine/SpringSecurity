@@ -70,7 +70,9 @@ public class SecurityConfig {
 
         http.securityContext(configurer ->
                 configurer
-                        .requireExplicitSave(false)
+
+
+
         );
 
         http.authorizeHttpRequests(configurer ->
