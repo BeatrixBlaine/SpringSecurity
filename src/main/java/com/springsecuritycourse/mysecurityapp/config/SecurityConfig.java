@@ -3,6 +3,7 @@ package com.springsecuritycourse.mysecurityapp.config;
 import com.springsecuritycourse.mysecurityapp.exception.CustomAccessDeniedHandler;
 import com.springsecuritycourse.mysecurityapp.exception.CustomAuthenticationEntryPoint;
 import com.springsecuritycourse.mysecurityapp.filter.CsrfCookieFilter;
+import com.springsecuritycourse.mysecurityapp.filter.RequestValidationBeforeFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,6 +44,7 @@ public class SecurityConfig {
         );
 
         http.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
+        http.addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class);
 
         http.cors(configurer ->
                 configurer
@@ -70,9 +72,7 @@ public class SecurityConfig {
 
         http.securityContext(configurer ->
                 configurer
-
-
-
+                        .requireExplicitSave(false)
         );
 
         http.authorizeHttpRequests(configurer ->
