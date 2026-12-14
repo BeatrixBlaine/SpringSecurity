@@ -2,8 +2,7 @@ package com.springsecuritycourse.mysecurityapp.config;
 
 import com.springsecuritycourse.mysecurityapp.exception.CustomAccessDeniedHandler;
 import com.springsecuritycourse.mysecurityapp.exception.CustomAuthenticationEntryPoint;
-import com.springsecuritycourse.mysecurityapp.filter.CsrfCookieFilter;
-import com.springsecuritycourse.mysecurityapp.filter.RequestValidationBeforeFilter;
+import com.springsecuritycourse.mysecurityapp.filter.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,6 +22,7 @@ import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
+import java.util.Arrays;
 import java.util.Collections;
 
 @Configuration
@@ -43,9 +43,42 @@ public class SecurityConfig {
                         .ignoringRequestMatchers("/api/contact","/api/register")
         );
 
-        http.addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
-        http.addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class);
+        http
+                // STATEFUL
+                .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
+                .addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class)
+                .addFilterAfter(new AuthoritiesLoggingFilter(), BasicAuthenticationFilter.class)
 
+                // JWT
+                .addFilterAfter(new JWTTokenGeneratorFilter(), BasicAuthenticationFilter.class)
+                .addFilterBefore(new JWTTokenValidationFilter(), BasicAuthenticationFilter.class);
+
+
+        http.sessionManagement(configurer ->
+                configurer
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        );
+
+        http.cors(configurer ->
+                configurer
+                        .configurationSource(new CorsConfigurationSource() {
+                            @Override
+                            public @Nullable CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
+
+                                CorsConfiguration config = new CorsConfiguration();
+                                config.setAllowedOrigins(Collections.singletonList(frontendUrl));
+                                config.setAllowedMethods(Collections.singletonList("*"));
+                                config.setAllowCredentials(true);
+                                config.setAllowedHeaders(Collections.singletonList("*"));
+                                config.setExposedHeaders(Arrays.asList("Authorization"));
+                                config.setMaxAge(3600L);
+
+                                return config;
+                            }
+                        })
+        );
+
+        /* STATEFUL cors config
         http.cors(configurer ->
                 configurer
                         .configurationSource(new CorsConfigurationSource() {
@@ -62,18 +95,20 @@ public class SecurityConfig {
                                 return config;
                             }
                         })
-        );
+        ); */
 
+        /* STATEFUL
         http.sessionManagement(configurer ->
                 configurer
                         .invalidSessionUrl("/invalidSession")
                         .sessionCreationPolicy(SessionCreationPolicy.ALWAYS)
-        );
+        ); */
 
+        /* STATEFUL: Automatically stored authentication object in SecurityContext if there's successful authentication
         http.securityContext(configurer ->
                 configurer
                         .requireExplicitSave(false)
-        );
+        ); */
 
         http.authorizeHttpRequests(configurer ->
                 configurer
