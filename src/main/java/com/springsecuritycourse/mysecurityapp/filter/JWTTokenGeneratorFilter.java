@@ -33,6 +33,7 @@ public class JWTTokenGeneratorFilter extends OncePerRequestFilter {
         Date expiration = new Date(now.getTime() + 3600000L);
 
         if (null != authentication) {
+            // convert jwt.secret into a SecretKey used to sign or verify JWTs
             SecretKey secretKey = Keys.hmacShaKeyFor(jwt_secret.getBytes(StandardCharsets.UTF_8));
 
             // Build Token
