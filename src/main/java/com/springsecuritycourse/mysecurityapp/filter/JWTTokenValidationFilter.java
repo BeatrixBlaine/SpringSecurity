@@ -7,7 +7,6 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -21,8 +20,11 @@ import java.nio.charset.StandardCharsets;
 
 public class JWTTokenValidationFilter extends OncePerRequestFilter {
 
-    @Value("${jwt.secret}")
-    private String jwt_secret;
+    private final String jwtSecret;
+
+    public JWTTokenValidationFilter(String jwtSecret) {
+        this.jwtSecret = jwtSecret;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -32,7 +34,7 @@ public class JWTTokenValidationFilter extends OncePerRequestFilter {
         if (null != jwt) {
 
             // convert jwt.secret into a SecretKey used to sign or verify JWTs
-            SecretKey secretKey = Keys.hmacShaKeyFor(jwt_secret.getBytes(StandardCharsets.UTF_8));
+            SecretKey secretKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
 
             try {
                 // verify token & retrieve claim (payload)
@@ -58,6 +60,6 @@ public class JWTTokenValidationFilter extends OncePerRequestFilter {
     // if the path "/user" do not apply the filter
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        return request.getServletPath().equals("/user");
+        return request.getServletPath().equals("/api/user");
     }
 }

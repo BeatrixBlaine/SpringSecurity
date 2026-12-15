@@ -6,8 +6,6 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.env.Environment;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -22,19 +20,23 @@ import java.util.stream.Collectors;
 
 public class JWTTokenGeneratorFilter extends OncePerRequestFilter {
 
-    @Value("${jwt.secret}")
-    private String jwt_secret;
+    private final String jwtSecret;
+
+    public JWTTokenGeneratorFilter(String jwtSecret) {
+        this.jwtSecret = jwtSecret;
+    }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println(authentication);
         Date now = new Date();
         Date expiration = new Date(now.getTime() + 3600000L);
 
         if (null != authentication) {
             // convert jwt.secret into a SecretKey used to sign or verify JWTs
-            SecretKey secretKey = Keys.hmacShaKeyFor(jwt_secret.getBytes(StandardCharsets.UTF_8));
+            SecretKey secretKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
 
             // Build Token
             String jwt = Jwts.builder().issuer("Security App").subject("JWT Token")
@@ -55,6 +57,6 @@ public class JWTTokenGeneratorFilter extends OncePerRequestFilter {
     // if path is "/user" apply the filter
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        return !request.getServletPath().equals("/user");
+        return !request.getServletPath().equals("/api/user");
     }
 }

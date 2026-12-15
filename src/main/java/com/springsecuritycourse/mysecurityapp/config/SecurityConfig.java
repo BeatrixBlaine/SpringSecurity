@@ -31,6 +31,9 @@ public class SecurityConfig {
     @Value("${frontend.url}")
     private String frontendUrl;
 
+    @Value("${jwt.secret}")
+    private String jwtSecret;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) {
 
@@ -50,8 +53,8 @@ public class SecurityConfig {
                 .addFilterAfter(new AuthoritiesLoggingFilter(), BasicAuthenticationFilter.class)
 
                 // JWT
-                .addFilterAfter(new JWTTokenGeneratorFilter(), BasicAuthenticationFilter.class)
-                .addFilterBefore(new JWTTokenValidationFilter(), BasicAuthenticationFilter.class);
+                .addFilterAfter(new JWTTokenGeneratorFilter(jwtSecret), BasicAuthenticationFilter.class)
+                .addFilterBefore(new JWTTokenValidationFilter(jwtSecret), BasicAuthenticationFilter.class);
 
 
         http.sessionManagement(configurer ->
