@@ -1,5 +1,7 @@
 package com.springsecuritycourse.mysecurityapp.controller;
 
+import com.springsecuritycourse.mysecurityapp.dto.LoginRequest;
+import com.springsecuritycourse.mysecurityapp.dto.LoginResponse;
 import com.springsecuritycourse.mysecurityapp.entity.Customer;
 import com.springsecuritycourse.mysecurityapp.exception.UserNotFoundException;
 import com.springsecuritycourse.mysecurityapp.service.CustomerService;
@@ -43,6 +45,15 @@ public class UserController {
         Optional<Customer> customer = customerService.findByEmail(authentication.getName());
 
         return customer.orElseThrow(() -> new UserNotFoundException("User not found"));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> apiLogin(@RequestBody LoginRequest loginRequest) {
+        LoginResponse loginResponse = customerService.login(loginRequest);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .header("Authorization", loginResponse.jwtToken())
+                .body(new LoginResponse(HttpStatus.OK.getReasonPhrase(), loginResponse.jwtToken()));
     }
 
 }
