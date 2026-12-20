@@ -33,7 +33,7 @@ public class ContactController {
     @PreFilter("filterObject.contactName != 'Test'")
     public Contact saveContactInquiryDetails(@RequestBody List<Contact> contact) {
 
-        if (contact.isEmpty()) {
+        if (!contact.isEmpty()) {
             Contact tempContact = contact.getFirst();
             tempContact.setContactId(getServiceReqNumber());
             tempContact.setCreateDt(LocalDate.now());
