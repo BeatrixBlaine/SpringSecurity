@@ -2,12 +2,14 @@ package com.springsecuritycourse.mysecurityapp.controller;
 
 import com.springsecuritycourse.mysecurityapp.entity.Contact;
 import com.springsecuritycourse.mysecurityapp.service.ContactService;
+import org.springframework.security.access.prepost.PreFilter;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Random;
 
 @RestController
@@ -26,12 +28,19 @@ public class ContactController {
         return "SR" + ranNum;
     }
 
+    // filter the incoming request contactName != Test ? read the contactName : ignore the contactName
     @PostMapping("/contact")
-    public Contact saveContactInquiryDetails(@RequestBody Contact contact) {
+    @PreFilter("filterObject.contactName != 'Test'")
+    public Contact saveContactInquiryDetails(@RequestBody List<Contact> contact) {
 
-        contact.setContactId(getServiceReqNumber());
-        contact.setCreateDt(LocalDate.now());
+        if (contact.isEmpty()) {
+            Contact tempContact = contact.getFirst();
+            tempContact.setContactId(getServiceReqNumber());
+            tempContact.setCreateDt(LocalDate.now());
 
-        return contactService.save(contact);
+            return contactService.save(tempContact);
+        } else {
+            return null;
+        }
     }
 }

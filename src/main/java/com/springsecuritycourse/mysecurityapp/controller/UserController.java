@@ -39,6 +39,8 @@ public class UserController {
 
     }
 
+    // Login endpoint with BasicAuthenticationFilter
+    // Send the JWT in Header with JWTTokenGeneratorFilter
     @GetMapping("/user")
     public Customer getUserDetailsAfterLogin(Authentication authentication) {
 
@@ -47,6 +49,8 @@ public class UserController {
         return customer.orElseThrow(() -> new UserNotFoundException("User not found"));
     }
 
+    // Login endpoint for manual authentication
+    // Send the JWT in Body with ResponseEntity
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> apiLogin(@RequestBody LoginRequest loginRequest) {
         LoginResponse loginResponse = customerService.login(loginRequest);

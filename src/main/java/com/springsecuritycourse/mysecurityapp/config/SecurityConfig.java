@@ -121,7 +121,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/register", "/invalidSession", "/login/**", "/api/notices", "/api/contact", "/api/login").permitAll()
                         .requestMatchers("/api/myAccount").hasAuthority("VIEWACCOUNT")
                         .requestMatchers("/api/myBalance").hasAuthority("VIEWBALANCE")
-                        .requestMatchers("/api/myLoans").hasAuthority("VIEWLOANS")
+                        .requestMatchers("/api/myLoans").authenticated() // hasAuthority("VIEWLOANS")
                         .requestMatchers("/api/myCards").hasAuthority("VIEWCARDS")
                         .requestMatchers("/api/user").authenticated()
                 );
