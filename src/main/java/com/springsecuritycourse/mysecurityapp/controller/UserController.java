@@ -56,8 +56,8 @@ public class UserController {
         LoginResponse loginResponse = customerService.login(loginRequest);
         return ResponseEntity
                 .status(HttpStatus.OK)
-                .header("Authorization", loginResponse.jwtToken())
-                .body(new LoginResponse(HttpStatus.OK.getReasonPhrase(), loginResponse.jwtToken()));
+                .header("Authorization", loginResponse.jwtToken()) // in header
+                .body(new LoginResponse(HttpStatus.OK.getReasonPhrase(), loginResponse.jwtToken())); // in body
     }
 
 }
