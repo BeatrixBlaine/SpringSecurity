@@ -26,18 +26,13 @@ import java.util.stream.Collectors;
 public class CustomerServiceImpl implements CustomerService {
 
     private final CustomerRepository customerRepository;
-    private final PasswordEncoder passwordEncoder;
-    private final AuthenticationManager authenticationManager;
-    private String jwtSecret;
+    // private final PasswordEncoder passwordEncoder;
+    // private final AuthenticationManager authenticationManager;
+    // private String jwtSecret;
 
-    public CustomerServiceImpl(CustomerRepository customerRepository,
-                               PasswordEncoder passwordEncoder,
-                               AuthenticationManager authenticationManager,
-                               @Value("${jwt.secret}")String jwtSecret) {
+
+    public CustomerServiceImpl(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.authenticationManager = authenticationManager;
-        this.jwtSecret = jwtSecret;
     }
 
     @Override
@@ -47,6 +42,15 @@ public class CustomerServiceImpl implements CustomerService {
 
     @Override
     public Customer save(Customer customer) {
+        return null;
+    }
+
+    @Override
+    public LoginResponse login(LoginRequest loginRequest) {
+        return null;
+    }
+
+    /* public Customer save(Customer customer) {
 
         String hashedPassword = passwordEncoder.encode(customer.getPwd());
         customer.setPwd(hashedPassword);
@@ -83,5 +87,5 @@ public class CustomerServiceImpl implements CustomerService {
         }
 
         return new LoginResponse("Success", jwt);
-    }
+    } */
 }
