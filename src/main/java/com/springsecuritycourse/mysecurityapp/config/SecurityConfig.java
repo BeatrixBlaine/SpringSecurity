@@ -51,13 +51,13 @@ public class SecurityConfig {
 
         http
                 // STATEFUL
-                .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
-                .addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class)
-                .addFilterAfter(new AuthoritiesLoggingFilter(), BasicAuthenticationFilter.class)
+                .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class);
+                // .addFilterBefore(new RequestValidationBeforeFilter(), BasicAuthenticationFilter.class)
+                // .addFilterAfter(new AuthoritiesLoggingFilter(), BasicAuthenticationFilter.class)
 
                 // JWT
-                .addFilterAfter(new JWTTokenGeneratorFilter(jwtSecret), BasicAuthenticationFilter.class)
-                .addFilterBefore(new JWTTokenValidationFilter(jwtSecret), BasicAuthenticationFilter.class);
+                // .addFilterAfter(new JWTTokenGeneratorFilter(jwtSecret), BasicAuthenticationFilter.class)
+                // .addFilterBefore(new JWTTokenValidationFilter(jwtSecret), BasicAuthenticationFilter.class);
 
 
         http.sessionManagement(configurer ->
@@ -139,7 +139,7 @@ public class SecurityConfig {
     }
 
     // Password Encoder
-    @Bean
+    /* @Bean
     public PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }

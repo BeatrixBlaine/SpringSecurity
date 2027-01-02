@@ -13,7 +13,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Service
+// Using OAuth2 Resource Server
+// @Service
 public class CustomUserDetailsServiceImpl implements UserDetailsService {
 
     private final CustomerRepository customerRepository;

@@ -12,8 +12,8 @@ import org.springframework.stereotype.Component;
 
 
 // Custom Authentication Provider for profile "prod"
-@Component
-@Profile("prod")
+// @Component
+// @Profile("prod")
 public class CustomProdAuthenticationProvider implements AuthenticationProvider {
 
     private final UserDetailsService userDetailsService;

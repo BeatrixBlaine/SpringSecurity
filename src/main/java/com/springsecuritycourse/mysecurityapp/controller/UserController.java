@@ -22,7 +22,7 @@ public class UserController {
         this.customerService = customerService;
     }
 
-    @PostMapping("/register")
+    // @PostMapping("/register")
     public ResponseEntity<String> registerUser(@RequestBody Customer customer) {
 
         try {
@@ -41,7 +41,7 @@ public class UserController {
 
     // Login endpoint with BasicAuthenticationFilter
     // Send the JWT in Header with JWTTokenGeneratorFilter
-    @GetMapping("/user")
+    // @GetMapping("/user")
     public Customer getUserDetailsAfterLogin(Authentication authentication) {
 
         Optional<Customer> customer = customerService.findByEmail(authentication.getName());
@@ -51,7 +51,7 @@ public class UserController {
 
     // Login endpoint for manual authentication
     // Send the JWT in Body with ResponseEntity
-    @PostMapping("/login")
+    // @PostMapping("/login")
     public ResponseEntity<LoginResponse> apiLogin(@RequestBody LoginRequest loginRequest) {
         LoginResponse loginResponse = customerService.login(loginRequest);
         return ResponseEntity
